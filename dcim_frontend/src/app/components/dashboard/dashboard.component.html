@@ -1,0 +1,192 @@
+<div class="dashboard-container">
+
+  <!-- View Toggle Buttons -->
+  <div class="view-toggle-container" *ngIf="!loading">
+    <button 
+      mat-raised-button 
+      class="toggle-button" 
+      [class.active]="currentView === 'card'"
+      (click)="switchToCardView()">
+      <mat-icon>view_module</mat-icon>
+      <span>Card View</span>
+    </button>
+    <button 
+      mat-raised-button 
+      class="toggle-button" 
+      [class.active]="currentView === 'map'"
+      (click)="switchToMapView()">
+      <mat-icon>map</mat-icon>
+      <span>Map View</span>
+    </button>
+  </div>
+
+  <!-- Loader -->
+  <app-loader *ngIf="loading" text="Loading dashboard..."></app-loader>
+
+  <!-- Card View -->
+  <div class="card-view" *ngIf="!loading && currentView === 'card'">
+  <!-- Enhanced Dashboard Grid -->
+    <div class="grid">
+    <!-- Global Stats Card -->
+    <mat-card class="location-card" *ngIf="globalStats">
+      <!-- Card Header -->
+      <div class="card-header" (click)="navigateToAllBuildings()">
+        <div class="header-left">
+          <div class="location-icon">
+            <mat-icon>public</mat-icon>
+          </div>
+          <h2 class="location-name">All Buildings</h2>
+        </div>
+        <mat-icon class="chevron-icon">chevron_right</mat-icon>
+      </div>
+
+      <!-- Capacity Overview Section -->
+      <div class="capacity-section">
+        <div class="section-header">
+          <mat-icon class="section-icon">storage</mat-icon>
+          <span class="section-title">Global Capacity Overview</span>
+        </div>
+        <div class="capacity-bar-container">
+          <div class="capacity-bar">
+            <div class="capacity-fill" [style.width.%]="globalStats.utilization_percent"></div>
+          </div>
+          <div class="capacity-text">
+            <span class="utilization-percent">{{ globalStats.utilization_percent }}%</span>
+            <span class="utilization-label">Utilized</span>
+          </div>
+        </div>
+        <div class="capacity-details">
+          <span class="capacity-value">{{ globalStats.used_rack_units }}U / {{ globalStats.total_rack_units }}U</span>
+          <span class="capacity-available">{{ globalStats.available_rack_units }}U Available</span>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <!-- Buildings & Devices -->
+        <div class="stat-item" (click)="navigateToAllBuildings()">
+          <div class="stat-icon-box buildings">
+            <mat-icon>domain</mat-icon>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">{{ globalStats.total_buildings }}</span>
+            <span class="stat-label">Buildings</span>
+          </div>
+        </div>
+
+        <div class="stat-item" (click)="navigateToAllBuildings()">
+          <div class="stat-icon-box devices">
+            <mat-icon>computer</mat-icon>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">{{ globalStats.total_devices }}</span>
+            <span class="stat-label">Devices</span>
+          </div>
+        </div>
+
+        <!-- Racks & Datacenters -->
+        <div class="stat-item" (click)="navigateToAllBuildings()">
+          <div class="stat-icon-box racks">
+            <mat-icon>dns</mat-icon>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">{{ globalStats.total_racks }}</span>
+            <span class="stat-label">Racks</span>
+          </div>
+        </div>
+
+        <div class="stat-item" (click)="navigateToAllBuildings()">
+          <div class="stat-icon-box datacenters">
+            <mat-icon>business</mat-icon>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">{{ globalStats.total_datacenters }}</span>
+            <span class="stat-label">Datacenters</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Device & Rack Status -->
+      <div class="status-section">
+        <div class="status-row">
+          <div class="status-item"
+            matTooltip="Active devices include: Active, Online, Running, Enabled, Up, Connected statuses"
+            matTooltipPosition="above">
+            <mat-icon class="status-icon active">check_circle</mat-icon>
+            <span class="status-text">{{ globalStats.active_devices }} Active Devices</span>
+          </div>
+          <div class="status-item" *ngIf="globalStats.inactive_devices > 0"
+            matTooltip="Inactive devices include all other statuses (Offline, Down, Disabled, etc.)"
+            matTooltipPosition="above">
+            <mat-icon class="status-icon inactive">cancel</mat-icon>
+            <span class="status-text">{{ globalStats.inactive_devices }} Inactive Devices</span>
+          </div>
+        </div>
+        <div class="status-row">
+          <div class="status-item">
+            <mat-icon class="status-icon available">inventory_2</mat-icon>
+            <span class="status-text">{{ globalStats.available_racks }} Racks Available</span>
+          </div>
+          <div class="status-item" *ngIf="globalStats.total_racks > 0">
+            <span class="status-text-secondary">Avg: {{ getGlobalDevicesPerRack() }} devices/rack</span>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- Location Cards -->
+    <mat-card class="location-card" *ngFor="let loc of locations">
+      <!-- Banner Image Section -->
+      <div class="card-banner" (click)="navigateToBuildings(loc,'')">
+        <img [src]="getLocationImage(loc.name)" alt="{{ loc.name }}" class="banner-image" />
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+          <div class="banner-location-icon">
+            <mat-icon>location_on</mat-icon>
+          </div>
+          <h2 class="banner-location-name">{{ loc.name }}</h2>
+        </div>
+      </div>
+
+      <!-- Stats List -->
+      <div class="banner-stats-list">
+        <div class="banner-stat-row" (click)="navigateToBuildings(loc,'devices')">
+          <div class="banner-stat-icon">
+            <mat-icon>computer</mat-icon>
+          </div>
+          <span class="banner-stat-label">Devices</span>
+          <span class="banner-stat-value">{{ loc.total_devices }}</span>
+        </div>
+
+        <div class="banner-stat-row" (click)="navigateToBuildings(loc,'racks')">
+          <div class="banner-stat-icon">
+            <mat-icon>dns</mat-icon>
+          </div>
+          <span class="banner-stat-label">Racks</span>
+          <span class="banner-stat-value">{{ loc.total_racks }}</span>
+        </div>
+
+        <div class="banner-stat-row" (click)="navigateToBuildings(loc,'device_type')">
+          <div class="banner-stat-icon">
+            <mat-icon>category</mat-icon>
+          </div>
+          <span class="banner-stat-label">Device Types</span>
+          <span class="banner-stat-value">{{ loc.total_device_types }}</span>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Empty State -->
+    <div class="empty-state" *ngIf="locations.length === 0">
+    <p class="empty-text">No locations found</p>
+    <p class="empty-subtext">Data centers will appear here once configured</p>
+    </div>
+  </div>
+
+  <!-- Map View -->
+  <div class="map-view" *ngIf="!loading && currentView === 'map'">
+    <app-map [hideTitle]="true"></app-map>
+  </div>
+
+</div>

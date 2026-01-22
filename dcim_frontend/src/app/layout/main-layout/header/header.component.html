@@ -1,0 +1,16 @@
+<header class="header">
+  <div class="header-left">
+    <mat-icon *ngIf="!hideSidebar" class="back-btn cursor" (click)="goBack()">arrow_back</mat-icon>
+    <div class="header-title">{{ title }}</div>
+  </div>
+
+  <div *ngIf="!hideSidebar && dashboardLoc">
+    {{ dashboardLoc }}
+  </div>
+
+  <div class="header-right">
+    <span class="user-name">Welcome, {{ user?.full_name }}</span>
+    <button class="tour-btn" (click)="startTour()">Take Tour</button>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</header>

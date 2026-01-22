@@ -1,0 +1,55 @@
+<div class="page-container">
+
+  <div class="device-type-card">
+    <h2 class="section-title">Device Type</h2>
+
+    <form [formGroup]="deviceTypeForm" class="device-type-form" (ngSubmit)="saveDeviceType()">
+
+      <div class="form-grid">
+
+        <!-- Device Type Name -->
+        <div class="form-row">
+          <label class="form-label">Device Type Name <span class="required">*</span></label>
+          <input type="text" formControlName="deviceTypeName" />
+          <span class="error" *ngIf="submitAttempted && deviceTypeForm.get('deviceTypeName')?.errors?.['required']">
+            This field is required
+          </span>
+        </div>
+
+        <!-- Make Name -->
+        <div class="form-row">
+          <label class="form-label">Make Name <span class="required">*</span></label>
+          <select formControlName="makeName">
+            <option value="">Select make...</option>
+            <option *ngFor="let v of makes" [ngValue]="v">{{ v }}</option>
+          </select>
+          <span class="error" *ngIf="submitAttempted && deviceTypeForm.get('makeName')?.errors?.['required']">
+            This field is required
+          </span>
+        </div>
+
+        <!-- Description -->
+        <div class="form-row form-col-1">
+          <label class="form-label">Description <span class="required">*</span></label>
+          <textarea rows="3" formControlName="description"></textarea>
+          <span class="error" *ngIf="submitAttempted && deviceTypeForm.get('description')?.errors?.['required']">
+            This field is required
+          </span>
+        </div>
+
+      </div>
+
+      <div class="btn-row">
+        <button mat-flat-button color="warn" (click)="onCancel()">Cancel</button>
+        <button mat-flat-button color="primary">
+          {{ editData ? 'Update' : 'Save' }}
+        </button>
+        <button mat-flat-button color="accent" *ngIf="!editData" type="button" (click)="saveAndAddAnother()">
+          Save & Add Another
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

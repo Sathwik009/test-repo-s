@@ -1,0 +1,64 @@
+asset_owner_name,location_name,application_name,description
+Finance Dept,Mumbai,App-Finance Dept-Mumbai,Owner Finance Dept in Mumbai
+Finance Dept,Mumbai,App-Finance Dept-Mumbai-0,App 0
+Finance Dept,Mumbai,App-Finance Dept-Mumbai-1,App 1
+HR Dept,Mumbai,App-HR Dept-Mumbai,Owner HR Dept in Mumbai
+HR Dept,Mumbai,App-HR Dept-Mumbai-0,App 0
+HR Dept,Mumbai,App-HR Dept-Mumbai-1,App 1
+Engineering,Mumbai,App-Engineering-Mumbai,Owner Engineering in Mumbai
+Engineering,Mumbai,App-Engineering-Mumbai-0,App 0
+Engineering,Mumbai,App-Engineering-Mumbai-1,App 1
+Sales,Mumbai,App-Sales-Mumbai,Owner Sales in Mumbai
+Sales,Mumbai,App-Sales-Mumbai-0,App 0
+Sales,Mumbai,App-Sales-Mumbai-1,App 1
+Operations,Mumbai,App-Operations-Mumbai,Owner Operations in Mumbai
+Operations,Mumbai,App-Operations-Mumbai-0,App 0
+Operations,Mumbai,App-Operations-Mumbai-1,App 1
+External Client A,Mumbai,App-External Client A-Mumbai,Owner External Client A in Mumbai
+External Client A,Mumbai,App-External Client A-Mumbai-0,App 0
+External Client A,Mumbai,App-External Client A-Mumbai-1,App 1
+External Client B,Mumbai,App-External Client B-Mumbai,Owner External Client B in Mumbai
+External Client B,Mumbai,App-External Client B-Mumbai-0,App 0
+External Client B,Mumbai,App-External Client B-Mumbai-1,App 1
+Finance Dept,Chennai,App-Finance Dept-Chennai,Owner Finance Dept in Chennai
+Finance Dept,Chennai,App-Finance Dept-Chennai-0,App 0
+Finance Dept,Chennai,App-Finance Dept-Chennai-1,App 1
+HR Dept,Chennai,App-HR Dept-Chennai,Owner HR Dept in Chennai
+HR Dept,Chennai,App-HR Dept-Chennai-0,App 0
+HR Dept,Chennai,App-HR Dept-Chennai-1,App 1
+Engineering,Chennai,App-Engineering-Chennai,Owner Engineering in Chennai
+Engineering,Chennai,App-Engineering-Chennai-0,App 0
+Engineering,Chennai,App-Engineering-Chennai-1,App 1
+Sales,Chennai,App-Sales-Chennai,Owner Sales in Chennai
+Sales,Chennai,App-Sales-Chennai-0,App 0
+Sales,Chennai,App-Sales-Chennai-1,App 1
+Operations,Chennai,App-Operations-Chennai,Owner Operations in Chennai
+Operations,Chennai,App-Operations-Chennai-0,App 0
+Operations,Chennai,App-Operations-Chennai-1,App 1
+External Client A,Chennai,App-External Client A-Chennai,Owner External Client A in Chennai
+External Client A,Chennai,App-External Client A-Chennai-0,App 0
+External Client A,Chennai,App-External Client A-Chennai-1,App 1
+External Client B,Chennai,App-External Client B-Chennai,Owner External Client B in Chennai
+External Client B,Chennai,App-External Client B-Chennai-0,App 0
+External Client B,Chennai,App-External Client B-Chennai-1,App 1
+Finance Dept,NDR,App-Finance Dept-NDR,Owner Finance Dept in NDR
+Finance Dept,NDR,App-Finance Dept-NDR-0,App 0
+Finance Dept,NDR,App-Finance Dept-NDR-1,App 1
+HR Dept,NDR,App-HR Dept-NDR,Owner HR Dept in NDR
+HR Dept,NDR,App-HR Dept-NDR-0,App 0
+HR Dept,NDR,App-HR Dept-NDR-1,App 1
+Engineering,NDR,App-Engineering-NDR,Owner Engineering in NDR
+Engineering,NDR,App-Engineering-NDR-0,App 0
+Engineering,NDR,App-Engineering-NDR-1,App 1
+Sales,NDR,App-Sales-NDR,Owner Sales in NDR
+Sales,NDR,App-Sales-NDR-0,App 0
+Sales,NDR,App-Sales-NDR-1,App 1
+Operations,NDR,App-Operations-NDR,Owner Operations in NDR
+Operations,NDR,App-Operations-NDR-0,App 0
+Operations,NDR,App-Operations-NDR-1,App 1
+External Client A,NDR,App-External Client A-NDR,Owner External Client A in NDR
+External Client A,NDR,App-External Client A-NDR-0,App 0
+External Client A,NDR,App-External Client A-NDR-1,App 1
+External Client B,NDR,App-External Client B-NDR,Owner External Client B in NDR
+External Client B,NDR,App-External Client B-NDR-0,App 0
+External Client B,NDR,App-External Client B-NDR-1,App 1

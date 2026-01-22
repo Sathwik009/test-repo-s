@@ -1,0 +1,147 @@
+<div class="page-container">
+
+    <div class="rack-card">
+        <h2 class="section-title">Model</h2>
+
+        <form [formGroup]="modelForm" class="rack-form">
+
+            <div class="form-grid">
+                <!-- Model Name -->
+                <div class="form-row">
+                    <label class="form-label">Model Name <span class="required">*</span></label>
+                    <input type="text" formControlName="modelName" placeholder="Enter model name" />
+                    <span class="error" *ngIf="submit && f['modelName'].errors?.['required']">
+                        Enter model name
+                    </span>
+
+                </div>
+
+                <!-- Make -->
+                <div class="form-row">
+                    <label class="form-label">Make <span class="required">*</span></label>
+
+                    <input type="text" placeholder="Select make..." class="mat-input-element"
+                        [matAutocomplete]="autoMake" [formControl]="makeInputControl"
+                        (input)="onSearch($event,'make')" />
+
+                    <mat-autocomplete #autoMake="matAutocomplete" (optionSelected)="getDeviceTypes($event)">
+                        <mat-option *ngFor="let m of filteredMakes" [value]="m.name">
+                            {{ m.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+
+                    <span class="error" *ngIf="submit && f['make'].errors?.['required']">
+                        Select Make
+                    </span>
+                </div>
+
+                <!-- Device Type -->
+                <div class="form-row">
+                    <label class="form-label">Device Type <span class="required">*</span></label>
+
+                    <input type="text" placeholder="Select device type..." class="mat-input-element"
+                        [matAutocomplete]="autoDevice" [formControl]="deviceTypeInputControl"
+                        (input)="onSearch($event,'deviceType')" />
+
+                    <mat-autocomplete #autoDevice="matAutocomplete"
+                        (optionSelected)="modelForm.get('deviceType')?.setValue($event.option.value)">
+                        <mat-option *ngFor="let d of filteredDeviceTypes" [value]="d.name">
+                            {{ d.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+
+                    <span class="error" *ngIf="submit && f['deviceType'].errors?.['required']">
+                        Select Device Type
+                    </span>
+                </div>
+
+                <!-- Height -->
+                <div class="form-row">
+                    <label class="form-label">Height<span class="required">*</span></label>
+                    <input type="text" formControlName="height" placeholder="Example: 42" />
+                    <span class="error" *ngIf="submit && f['height'].errors?.['required']">
+                        Enter height
+                    </span>
+                    <span class="error" *ngIf="submit && f['height'].errors?.['pattern']">
+                        Height must be a number
+                    </span>
+                </div>
+
+                <!-- Description -->
+                <div class="form-row" style="grid-column: span 2;">
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Description</mat-label>
+                        <textarea matInput formControlName="description" placeholder="Enter description"></textarea>
+                    </mat-form-field>
+
+                    <div class="file-upload-section">
+                        <h3 class="subsection-title">Device Images</h3>
+                        <div class="file-upload-grid">
+                            <!-- Front Image -->
+                            <div class="file-upload-card">
+                                <div class="upload-area" (click)="frontInput.click()" [class.has-image]="frontImage">
+                                    <input #frontInput type="file" (change)="onFileSelected($event, 'front')"
+                                        accept="image/*" hidden>
+
+                                    <div *ngIf="!frontImage" class="upload-placeholder">
+                                        <span class="upload-icon">📷</span>
+                                        <span class="upload-text">Upload Front Image</span>
+                                        <span class="upload-hint">Drag & drop or click to browse</span>
+                                    </div>
+
+                                    <div *ngIf="frontImage" class="image-preview">
+                                        <img [src]="frontImage" alt="Front Preview">
+                                        <div class="hover-overlay">
+                                            <span>Change Image</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rear Image -->
+                            <div class="file-upload-card">
+                                <div class="upload-area" (click)="rearInput.click()" [class.has-image]="rearImage">
+                                    <input #rearInput type="file" (change)="onFileSelected($event, 'rear')"
+                                        accept="image/*" hidden>
+
+                                    <div *ngIf="!rearImage" class="upload-placeholder">
+                                        <span class="upload-icon">📷</span>
+                                        <span class="upload-text">Upload Rear Image</span>
+                                        <span class="upload-hint">Drag & drop or click to browse</span>
+                                    </div>
+
+                                    <div *ngIf="rearImage" class="image-preview">
+                                        <img [src]="rearImage" alt="Rear Preview">
+                                        <div class="hover-overlay">
+                                            <span>Change Image</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <span class="error" *ngIf="f['description'].errors?.['maxlength']">
+                        Maximum 200 characters allowed
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="btn-row">
+                <button mat-flat-button color="warn" type="button" (click)="resetAllFields()">Reset</button>
+
+                <button mat-flat-button color="primary" type="button" (click)="saveModel('save')">
+                    {{ editData ? 'Update' : 'Save' }}
+                </button>
+
+                <button mat-flat-button color="accent" type="button" *ngIf="!editData"
+                    (click)="saveModel('addAnother')">
+                    Save & Add Another
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

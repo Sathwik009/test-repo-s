@@ -1,0 +1,35 @@
+<div class="map-container-wrapper">
+  <div class="map-header">
+    <h1>Buildings Map</h1>
+    <p class="subtitle">View all buildings on an interactive map</p>
+    <button class="refresh-btn" (click)="refreshMap()" [disabled]="loading">
+      <span>Refresh</span>
+    </button>
+  </div>
+
+  <div class="map-content">
+    <div *ngIf="loading" class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Loading buildings...</p>
+    </div>
+
+    <div *ngIf="error" class="error-message" [class.warning]="buildings.length > 0">
+      <p>{{ error }}</p>
+      <button (click)="refreshMap()">Retry</button>
+    </div>
+
+    <div *ngIf="!loading" class="map-stats">
+      <div class="stat-item">
+        <span class="stat-label">Total Buildings</span>
+        <span class="stat-value">{{ buildings.length }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Active</span>
+        <span class="stat-value">{{ activeBuildingsCount }}</span>
+      </div>
+    </div>
+
+    <div id="map-container" [class.loading]="loading"></div>
+  </div>
+</div>
+

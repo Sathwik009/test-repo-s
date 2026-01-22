@@ -1,0 +1,265 @@
+/* Modern Professional Sidebar Styles */
+.sidebar {
+  width: 260px;
+  background-color: #0f172a;
+  /* Deep Slate/Navy */
+  color: #94a3b8;
+  /* Slate-400 for text */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #1e293b;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 100;
+
+  &.collapsed {
+    width: 72px;
+
+    .top-bar {
+      padding: 16px 0;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+
+      .logo-area {
+        justify-content: center;
+        padding-left: 0;
+      }
+
+      .toggle-btn {
+        margin-right: 0;
+      }
+    }
+
+    /* Reduce list padding in collapsed mode */
+    .menu-list {
+      padding: 0 8px !important;
+    }
+
+    .menu-header {
+      justify-content: center;
+      padding: 12px 0;
+      /* Vertical padding only, center horizontally */
+
+      .menu-icon,
+      .menu-icon-mat {
+        margin-right: 0;
+      }
+    }
+  }
+}
+
+/* Scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Top Bar / Brand Area */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .app-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+
+  .app-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f8fafc;
+    /* Slate-50 */
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+
+  .toggle-btn {
+    color: #64748b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #94a3b8;
+    }
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+/* Menu List */
+.menu-list {
+  list-style: none;
+  padding: 0 16px;
+  /* Increased side padding */
+  margin: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Gap between items */
+}
+
+.menu-item {
+  margin-bottom: 0px;
+  /* Handled by gap */
+}
+
+/* Menu Header (Parent Item) */
+.menu-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  /* Increased padding */
+  border-radius: 12px;
+  /* Softer radius */
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #cbd5e1;
+  /* Slate-300 */
+  font-weight: 500;
+  font-size: 15px;
+  /* Slightly larger text */
+  user-select: none;
+  border: 1px solid transparent;
+  min-height: 48px;
+  /* Minimum height for touch target / spacing */
+
+  &:hover {
+    background-color: #1e293b;
+    /* Slate-800 */
+    color: #f8fafc;
+  }
+
+  &.active-menu {
+    background-color: #1e293b;
+    color: #ffffff;
+    font-weight: 600;
+
+    .menu-icon,
+    .menu-icon-mat {
+      color: #38bdf8;
+      /* Sky-400 - Modern accent color */
+    }
+
+    .arrow {
+      color: #38bdf8;
+    }
+  }
+
+  .menu-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    opacity: 0.9;
+    object-fit: contain;
+  }
+
+  .menu-icon-mat {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    color: #94a3b8;
+  }
+
+  .menu-label {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .arrow {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #64748b;
+    transition: transform 0.2s ease;
+
+    &.open {
+      transform: rotate(90deg);
+      color: #94a3b8;
+    }
+  }
+}
+
+/* Submenu */
+.submenu-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 8px 0;
+  overflow: hidden;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.submenu-item {
+  margin-left: 20px; // Indent
+  padding-left: 14px; // Initial padding
+  border-left: 1px solid #334155;
+
+  a {
+    display: block;
+    padding: 8px 12px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: all 0.2s;
+
+    &:hover {
+      color: #f1f5f9;
+      background-color: rgba(30, 41, 59, 0.5);
+    }
+
+    &.active-sub {
+      color: #38bdf8;
+      background-color: rgba(56, 189, 248, 0.1);
+      font-weight: 600;
+    }
+  }
+}

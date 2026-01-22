@@ -1,0 +1,4 @@
+<app-dynamic-table [title]="'Make'" [columns]="columns" [data]="makelist" [pageSize]="pageSize" [loading]="loading"
+    [totalCount]="totalCount" [offset]="offset" [filterConfig]="filters" [appliedFilters]="appliedFilters"
+    (pageChange)="onPageChange($event)" (rowClick)="handleRowClick($event)" (filtersChanged)="onFiltersChanged($event)">
+</app-dynamic-table>

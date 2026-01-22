@@ -1,0 +1,40 @@
+<nav class="sidebar" [class.collapsed]="isCollapsed">
+
+  <div class="top-bar">
+    <div class="logo-area">
+      <img src="assets/images/organization3.png" class="app-logo cursor" alt="DCIM Logo"
+        [routerLink]="['/dashboard']" />
+      <span class="app-title cursor" [routerLink]="['/dashboard']" *ngIf="!isCollapsed">DCIM</span>
+    </div>
+    <div class="toggle-btn" (click)="toggleSidebar()">
+      <mat-icon *ngIf="!isCollapsed">menu_open</mat-icon>
+      <mat-icon *ngIf="isCollapsed">menu</mat-icon>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <ul class="menu-list">
+    <li *ngFor="let menu of menuList" class="menu-item">
+      <div class="menu-header" [class.active-menu]="hasActiveSubmenu(menu)" (click)="onMenuHeaderClick(menu)">
+
+        <img *ngIf="!menu.iconError" class="menu-icon" [src]="`assets/images/${menu?.icon}`"
+          (error)="onImageError(menu)" alt="" />
+
+        <mat-icon *ngIf="menu.iconError" class="menu-icon-mat">
+          {{ getFallbackIcon(menu) }}
+        </mat-icon>
+        <span *ngIf="!isCollapsed" class="menu-label">{{ menu?.MenuHeaderName }}</span>
+        <mat-icon class="arrow" *ngIf="!isCollapsed" [class.open]="menu.open">chevron_right</mat-icon>
+      </div>
+
+      <!-- Submenu -->
+      <ul class="submenu-list" *ngIf="menu.open && !isCollapsed">
+        <li *ngFor="let sub of menu?.sub_menu_details" class="submenu-item cursor">
+          <a [class.active-sub]="isActiveSubmenu(sub)" (click)="onClickMenu(menu?.MenuHeaderName, sub)">
+            {{ sub?.display_name }}
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>

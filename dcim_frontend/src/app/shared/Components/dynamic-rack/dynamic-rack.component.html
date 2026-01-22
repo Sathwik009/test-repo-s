@@ -1,0 +1,88 @@
+<div class="dynamic-rack-container">
+  <div class="rack-header">
+    <h3 class="rack-title">{{ viewType === 'front' ? 'Front View' : 'Back View' }}</h3>
+    <span class="rack-info">Rack: {{ units }}U — Devices: {{ occupied.length || 0 }}</span>
+  </div>
+
+  <div class="rack-frame">
+    <!-- Left Rail -->
+    <div class="rack-rail rail-left">
+      <div *ngFor="let slot of getSlots()" class="rail-hole-unit">
+        <span class="rail-number">{{ slot }}</span>
+      </div>
+    </div>
+
+    <!-- Center Slots -->
+    <div class="rack-slots-wrapper">
+      <div class="rack-slots">
+        <ng-container *ngFor="let slot of getSlots(); let index = index">
+
+          <div class="rack-slot" [attr.data-slot]="slot" [class.has-device]="isOccupied(slot)"
+            (click)="onSlotClick(slot)">
+            <!-- Check if this slot is the start of an occupied device -->
+            <ng-container *ngIf="isOccupied(slot) as occ">
+              <!-- Only render device block at the topmost slot (highest slot number in the range) -->
+              <ng-container *ngIf="shouldRenderBlock(slot, occ)">
+                <div class="device-block" [ngClass]="'status-' + (occ.status || 'unknown')" [class.dimmed]="occ.dimmed"
+                  [style.height.px]="(occ.height * 28) - 2" [title]="occ.label" (click)="onDeviceClick(occ)"
+                  [matTooltip]="occ.label" matTooltipPosition="right">
+
+                  <!-- Option A: Real Image -->
+                  <ng-container
+                    *ngIf="(viewType === 'front' ? occ.frontImage : occ.rearImage) as imgUrl; else cssFaceplate">
+                    <img [src]="imgUrl" class="device-image-face" alt="Device View" onerror="this.style.display='none'">
+                    <!-- Fallback to CSS faceplate if image fails needs JS handling, simpler to just rely on *ngIf for now -->
+                  </ng-container>
+
+                  <!-- Option B: CSS Faceplate -->
+                  <ng-template #cssFaceplate>
+                    <div class="device-ears"></div>
+                    <div class="device-face">
+                      <div class="device-leds">
+                        <span class="led pwr"></span>
+                        <span class="led act"></span>
+                      </div>
+                      <div class="device-label">{{ occ.label }}</div>
+                      <div class="device-vent">|||||||||||||</div>
+                    </div>
+                    <div class="device-ears"></div>
+                  </ng-template>
+                </div>
+              </ng-container>
+            </ng-container>
+            <div class="empty-slot-background" *ngIf="!isOccupied(slot)">
+              <div class="add-device-overlay" *ngIf="viewType === 'front' && allowAdd">+ Add Device</div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Right Rail (LED Status Only) -->
+    <div class="rack-rail rail-right">
+      <div *ngFor="let slot of getSlots()" class="rail-hole-unit">
+        <span class="led-indicator" [class.status-blink]="isOccupied(slot)"
+          [ngClass]="isOccupied(slot) ? ('status-' + (isOccupied(slot)?.status | lowercase)) : 'status-off'">
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rack-bottom">
+
+    <!-- LEGEND -->
+    <div class="rack-legend">
+      <div class="legend-item">
+        <div class="legend-color available"></div>
+        <span class="legend-label">Available</span>
+      </div>
+    </div>
+
+    <!-- DOWNLOAD PNG BUTTON -->
+    <button class="download-btn" (click)="downloadPng()">
+      Download PNG
+    </button>
+
+  </div>
+
+</div>
